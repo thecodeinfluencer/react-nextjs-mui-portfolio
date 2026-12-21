@@ -12,7 +12,7 @@ import TimelineOppositeContent, {
 } from "@mui/lab/TimelineOppositeContent";
 import TimelineSeparator from "@mui/lab/TimelineSeparator";
 import { Box, Button, Chip, Typography } from "@mui/material";
-import Link from "next/link";
+import Link from "@/components/next-link";
 
 export default function WorkTimeline() {
   return (

@@ -11,7 +11,7 @@ import {
   Typography,
   useMediaQuery,
 } from "@mui/material";
-import { motion } from "framer-motion";
+import { motion } from "motion/react";
 import HeaderAvatar from "./header-avatar";
 import SocialsSection from "./socials-section";
 
@@ -26,7 +26,9 @@ export default function ProfileSection() {
       <Box sx={{ py: 10 }}>
         <Container maxWidth="lg">
           <Box sx={{ height: appBarHeight }} />
-          <Stack spacing={2} alignItems="center">
+          <Stack spacing={2} sx={{
+            alignItems: "center"
+          }}>
             <HeaderAvatar imageSize={imageSize} />
             <Stack
               component={motion.div}
@@ -34,7 +36,9 @@ export default function ProfileSection() {
               initial="hidden"
               animate="visible"
               spacing={0.5}
-              alignItems="center"
+              sx={{
+                alignItems: "center"
+              }}
             >
               {/* <Chip
                 label={tagline}

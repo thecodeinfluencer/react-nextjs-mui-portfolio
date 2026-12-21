@@ -21,8 +21,8 @@ import {
   Typography,
   useColorScheme,
 } from "@mui/material";
-import { motion } from "framer-motion";
-import Link from "next/link";
+import { motion } from "motion/react";
+import Link from "@/components/next-link";
 
 export default function ViewTalk({ params }: { params: { slug: string } }) {
   const { mode } = useColorScheme();
@@ -54,7 +54,9 @@ export default function ViewTalk({ params }: { params: { slug: string } }) {
           }}
         >
           <Container maxWidth="lg">
-            <Stack direction="row" spacing={2} justifyContent="space-between">
+            <Stack direction="row" spacing={2} sx={{
+              justifyContent: "space-between"
+            }}>
               <Button
                 startIcon={<ArrowBackRounded />}
                 LinkComponent={Link}
@@ -62,7 +64,9 @@ export default function ViewTalk({ params }: { params: { slug: string } }) {
               >
                 {pages.talkDetail.backLabel}
               </Button>
-              <Stack direction="row" spacing={2} alignItems="center">
+              <Stack direction="row" spacing={2} sx={{
+                alignItems: "center"
+              }}>
                 <Button
                   variant="outlined"
                   endIcon={<OpenInNew />}

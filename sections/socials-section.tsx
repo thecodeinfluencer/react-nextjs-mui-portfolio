@@ -8,7 +8,7 @@ import {
   Twitter,
 } from "@mui/icons-material";
 import { IconButton, Stack } from "@mui/material";
-import Link from "next/link";
+import Link from "@/components/next-link";
 
 // Icons are UI, not data: the JSON lists which networks to show.
 const icons: Partial<Record<keyof Socials, typeof LinkIcon>> = {
@@ -20,7 +20,12 @@ const icons: Partial<Record<keyof Socials, typeof LinkIcon>> = {
 
 export default function SocialsSection() {
   return (
-    <Stack direction="row" sx={{ mt: 2 }} justifyContent="center">
+    <Stack
+      direction="row"
+      sx={{
+        justifyContent: "center",
+        mt: 2
+      }}>
       {profile.headerSocials.map(network => {
         const Icon = icons[network] ?? LinkIcon;
         const url = profile.socials[network];

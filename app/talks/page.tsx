@@ -14,7 +14,7 @@ import {
   Typography,
 } from "@mui/material";
 import type { Metadata } from "next";
-import Link from "next/link";
+import Link from "@/components/next-link";
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
@@ -33,12 +33,13 @@ export default function TalksPage() {
       <Paper sx={{ py: 10 }}>
         <Container maxWidth="lg">
           <Stack
-            sx={{ mb: 8 }}
             direction="row"
-            alignItems="center"
             spacing={2}
-            justifyContent="space-between"
-          >
+            sx={{
+              alignItems: "center",
+              justifyContent: "space-between",
+              mb: 8
+            }}>
             <Button
               startIcon={<ArrowBackRounded />}
               LinkComponent={Link}

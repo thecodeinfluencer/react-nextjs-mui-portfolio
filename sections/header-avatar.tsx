@@ -8,7 +8,7 @@ export default function HeaderAvatar({ imageSize = 240 }) {
     <Avatar
       alt={profile.avatar.alt}
       src={profile.avatar.url}
-      imgProps={{ fetchPriority: "high" }}
+      slotProps={{ img: { fetchPriority: "high" } }}
       sx={{ width: imageSize, height: imageSize, borderRadius: "50%" }}
     >
       {name?.split(" ").map((name) => name?.[0])}

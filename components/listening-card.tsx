@@ -11,7 +11,7 @@ import {
   ListItemText,
   useColorScheme,
 } from "@mui/material";
-import Link from "next/link";
+import Link from "@/components/next-link";
 
 export default function ListeningCard() {
   const { mode } = useColorScheme();

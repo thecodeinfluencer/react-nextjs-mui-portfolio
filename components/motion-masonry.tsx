@@ -2,7 +2,7 @@
 
 import { cardContainer } from "@/utilities/framer";
 import { Masonry } from "@mui/lab";
-import { motion } from "framer-motion";
+import { motion } from "motion/react";
 import React, { ReactNode } from "react";
 
 type Props = { children: NonNullable<ReactNode> };

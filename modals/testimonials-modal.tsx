@@ -33,7 +33,9 @@ export default function TestimonialsModal({
         sx={{ border: "none", padding: 4, height: "100vh" }}
         component={Paper}
       >
-        <Stack direction="row" justifyContent="end">
+        <Stack direction="row" sx={{
+          justifyContent: "end"
+        }}>
           <IconButton onClick={handleClose}>
             <CloseRounded />
           </IconButton>

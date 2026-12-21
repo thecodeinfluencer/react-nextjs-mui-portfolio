@@ -21,8 +21,8 @@ import {
   Typography,
   useColorScheme,
 } from "@mui/material";
-import { motion } from "framer-motion";
-import Link from "next/link";
+import { motion } from "motion/react";
+import Link from "@/components/next-link";
 import Markdown from "react-markdown";
 
 export default function ViewProject({ params }: { params: { slug: string } }) {
@@ -50,7 +50,9 @@ export default function ViewProject({ params }: { params: { slug: string } }) {
         }}
       >
         <Container maxWidth="lg">
-          <Stack direction="row" spacing={2} justifyContent="space-between">
+          <Stack direction="row" spacing={2} sx={{
+            justifyContent: "space-between"
+          }}>
             <Button
               startIcon={<ArrowBackRounded />}
               LinkComponent={Link}
@@ -58,7 +60,9 @@ export default function ViewProject({ params }: { params: { slug: string } }) {
             >
               {pages.projectDetail.backLabel}
             </Button>
-            <Stack direction="row" spacing={0.5} alignItems="center">
+            <Stack direction="row" spacing={0.5} sx={{
+              alignItems: "center"
+            }}>
               {thisFeed.productLink && (
                 <Button
                   variant="outlined"

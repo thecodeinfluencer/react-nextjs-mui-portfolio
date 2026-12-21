@@ -15,8 +15,8 @@ import {
   Stack,
   Typography,
 } from "@mui/material";
-import { motion } from "framer-motion";
-import Link from "next/link";
+import { motion } from "motion/react";
+import Link from "@/components/next-link";
 
 export default function Projects() {
   return (
@@ -24,12 +24,13 @@ export default function Projects() {
       <Paper square sx={{ py: 10 }}>
         <Container maxWidth="lg">
           <Stack
-            sx={{ mb: 8 }}
             direction="row"
-            alignItems="center"
             spacing={2}
-            justifyContent="space-between"
-          >
+            sx={{
+              alignItems: "center",
+              justifyContent: "space-between",
+              mb: 8
+            }}>
             <Button
               startIcon={<ArrowBackRounded />}
               LinkComponent={Link}

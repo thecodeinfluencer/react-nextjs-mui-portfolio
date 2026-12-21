@@ -16,8 +16,8 @@ import {
   Typography,
   useTheme,
 } from "@mui/material";
-import { motion } from "framer-motion";
-import Link from "next/link";
+import { motion } from "motion/react";
+import Link from "@/components/next-link";
 
 type Props = { feed: Feed };
 
@@ -59,7 +59,12 @@ export default function FeedCard({ feed, ...other }: Props) {
           initial="initial"
           whileHover="whileHover"
         >
-          <Stack direction="row" justifyContent="space-between" sx={{ mb: 1 }}>
+          <Stack
+            direction="row"
+            sx={{
+              justifyContent: "space-between",
+              mb: 1
+            }}>
             <Chip
               label={labels.feedTypes[type]}
               sx={{ color: primary.main, backgroundColor: primary.main + "22" }}

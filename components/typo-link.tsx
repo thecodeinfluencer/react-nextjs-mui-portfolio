@@ -2,7 +2,7 @@
 
 import { ArrowForwardRounded, OpenInNew } from "@mui/icons-material";
 import { Stack, Typography } from "@mui/material";
-import Link from "next/link";
+import Link from "@/components/next-link";
 import { useState } from "react";
 
 type Props = {
@@ -18,10 +18,12 @@ export const TypoLink = ({ href, children, internal, color }: Props) => {
   return (
     <Stack
       direction="row"
-      alignItems="center"
       spacing={1}
-      sx={{ mb: 1, textDecoration: isShown ? "underline" : "none" }}
-    >
+      sx={{
+        alignItems: "center",
+        mb: 1,
+        textDecoration: isShown ? "underline" : "none"
+      }}>
       <Typography
         href={href}
         component={Link}

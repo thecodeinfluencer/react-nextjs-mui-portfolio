@@ -15,7 +15,7 @@ import {
   useColorScheme,
 } from "@mui/material";
 import { labels, navigation } from "@/utilities/content";
-import Link from "next/link";
+import Link from "@/components/next-link";
 import { useEffect, useState } from "react";
 
 export default function AppBar() {
@@ -49,9 +49,10 @@ export default function AppBar() {
         >
           <Stack
             direction="row"
-            alignItems="center"
-            justifyContent="space-between"
-          >
+            sx={{
+              alignItems: "center",
+              justifyContent: "space-between"
+            }}>
             <Button
               sx={{ display: { xs: "none", sm: "block" } }}
               LinkComponent={Link}
@@ -61,11 +62,12 @@ export default function AppBar() {
             </Button>
             <Stack
               direction="row"
-              alignItems="center"
               spacing={2}
-              justifyContent={{ xs: "space-between", sm: "flex-start" }}
-              sx={{ width: { xs: "100%", sm: "inherit" } }}
-            >
+              sx={{
+                alignItems: "center",
+                justifyContent: { xs: "space-between", sm: "flex-start" },
+                width: { xs: "100%", sm: "inherit" }
+              }}>
               <Button
                 variant="outlined"
                 endIcon={<ArrowForwardRounded />}

@@ -1,6 +1,6 @@
 "use client";
 
-import { AppRouterCacheProvider } from "@mui/material-nextjs/v13-appRouter";
+import { AppRouterCacheProvider } from "@mui/material-nextjs/v16-appRouter";
 
 type Props = { children: React.ReactNode };
 

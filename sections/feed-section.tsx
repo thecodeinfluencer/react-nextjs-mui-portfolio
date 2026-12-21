@@ -13,9 +13,9 @@ import {
   Paper,
   Typography,
 } from "@mui/material";
-import { motion } from "framer-motion";
+import { motion } from "motion/react";
 import { Book, Element4, Microphone2 } from "iconsax-react";
-import Link from "next/link";
+import Link from "@/components/next-link";
 
 const featuredIcons = { projects: Element4, blogs: Book, talks: Microphone2 };
 

@@ -9,7 +9,7 @@ import {
   Stack,
   Typography,
 } from "@mui/material";
-import Link from "next/link";
+import Link from "@/components/next-link";
 
 export default function Work() {
   return (
@@ -17,12 +17,13 @@ export default function Work() {
       <Paper square sx={{ py: 10 }}>
         <Container maxWidth="lg">
           <Stack
-            sx={{ mb: 8 }}
             direction="row"
-            alignItems="center"
             spacing={2}
-            justifyContent="space-between"
-          >
+            sx={{
+              alignItems: "center",
+              justifyContent: "space-between",
+              mb: 8
+            }}>
             <Button
               startIcon={<ArrowBackRounded />}
               LinkComponent={Link}

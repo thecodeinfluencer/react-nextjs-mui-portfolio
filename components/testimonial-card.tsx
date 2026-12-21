@@ -17,7 +17,7 @@ import {
   Typography,
   useMediaQuery,
 } from "@mui/material";
-import Link from "next/link";
+import Link from "@/components/next-link";
 import { useState } from "react";
 
 type Props = { testimonial: Testimonial };

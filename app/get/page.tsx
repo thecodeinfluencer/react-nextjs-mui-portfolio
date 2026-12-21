@@ -5,7 +5,7 @@ import FooterSection from "@/sections/footer-section";
 import { navigation, pages, site } from "@/utilities/content";
 import { ArrowBackRounded } from "@mui/icons-material";
 import { Box, Button, Container, Stack, Typography } from "@mui/material";
-import NextLink from "next/link";
+import NextLink from "@/components/next-link";
 import { useState } from "react";
 import Markdown from "react-markdown";
 
@@ -15,12 +15,13 @@ export default function GetPage() {
       <Box sx={{ py: 10 }}>
         <Container maxWidth="lg">
           <Stack
-            sx={{ mb: 8 }}
             direction="row"
-            alignItems="center"
             spacing={2}
-            justifyContent="space-between"
-          >
+            sx={{
+              alignItems: "center",
+              justifyContent: "space-between",
+              mb: 8
+            }}>
             <Button
               startIcon={<ArrowBackRounded />}
               LinkComponent={NextLink}
@@ -72,15 +73,17 @@ const Link = ({ href, children }: Props) => {
 
   return (
     <Typography
-      color="primary.main"
       component={NextLink}
       href={href}
       target="_blank"
       rel="noopener noreferrer"
-      sx={{ cursor: "pointer", textDecoration: isShown ? "underline" : "none" }}
       onMouseEnter={() => setIsShown(true)}
       onMouseLeave={() => setIsShown(false)}
-    >
+      sx={{
+        color: "primary.main",
+        cursor: "pointer",
+        textDecoration: isShown ? "underline" : "none"
+      }}>
       {children}
     </Typography>
   );

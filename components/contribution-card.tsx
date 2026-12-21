@@ -9,7 +9,7 @@ import {
   ListItemAvatar,
   ListItemText,
 } from "@mui/material";
-import Link from "next/link";
+import Link from "@/components/next-link";
 
 type Props = { contribution: Contribution };
 
