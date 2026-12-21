@@ -1,14 +1,15 @@
 import Projects from "@/app/projects/projects";
-import { appURL } from "@/utilities/constants";
-import { profile } from "@/utilities/content";
+import { pages, site } from "@/utilities/content";
 import { Metadata } from "next";
 
 export const metadata: Metadata = {
-  metadataBase: new URL(appURL),
-  title: `Projects | ${profile.name}`,
-  description: `A list of projects built by ${profile.name} including project demos and GitHub links where available.`,
+  metadataBase: new URL(site.url),
+  title: pages.projects.metaTitle,
+  description: pages.projects.metaDescription,
   openGraph: {
-    images: [{ url: `${appURL}/images/projects.png`, alt: "blogs" }],
+    images: [
+      { ...pages.projects.ogImage, url: `${site.url}${pages.projects.ogImage.url}` },
+    ],
   },
 };
 

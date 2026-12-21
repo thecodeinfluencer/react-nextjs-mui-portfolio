@@ -1,5 +1,5 @@
 import TestimonialCard from "@/components/testimonial-card";
-import { testimonials } from "@/utilities/content";
+import { pages, testimonials } from "@/utilities/content";
 import { Container, Grid, Paper, Typography } from "@mui/material";
 
 export default function TestimonialSection() {
@@ -15,7 +15,7 @@ export default function TestimonialSection() {
     >
       <Container maxWidth="lg">
         <Typography sx={{ textAlign: "center", mb: 8 }} variant="h5">
-          Testimonials
+          {pages.home.testimonialsHeading}
         </Typography>
         <Grid container spacing={1}>
           {testimonials.map(testimonial => (

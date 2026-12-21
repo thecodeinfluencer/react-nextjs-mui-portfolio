@@ -6,8 +6,8 @@ export default function HeaderAvatar({ imageSize = 240 }) {
 
   return (
     <Avatar
-      alt="Profile Image"
-      src="/cdn/profile.svg"
+      alt={profile.avatar.alt}
+      src={profile.avatar.url}
       imgProps={{ fetchPriority: "high" }}
       sx={{ width: imageSize, height: imageSize, borderRadius: "50%" }}
     >

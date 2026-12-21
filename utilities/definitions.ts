@@ -50,9 +50,12 @@ export type Feed =
       details: { date: string };
     };
 
+export type SkillCategory = "tools" | "languages" | "frameworks";
+
 export type Skill = {
   label: string;
-  category: "tools" | "languages" | "frameworks";
+  category: SkillCategory;
+  hidden?: boolean;
 };
 
 export type Testimonial = {
@@ -70,28 +73,29 @@ export type Contribution = {
   link: string;
 };
 
+export type Socials = {
+  twitter: string;
+  github: string;
+  linkedIn: string;
+  devto: string;
+  medium: string;
+  hashnode: string;
+  telegram: string;
+  sessionize: string;
+  figma: string;
+};
+
 export type Profile = {
-  primaryColor: { light: string; dark: string };
-  url: string;
   name: string;
-  title: string;
   tagline: string;
-  description: string;
   work: string;
+  description: string;
+  domain: string;
+  avatar: { url: string; alt: string };
   gravatarUrl: string;
-  skills: Skill[];
   spotify: { track: string; artist: string; album: string };
-  socials: {
-    twitter: string;
-    github: string;
-    linkedIn: string;
-    devto: string;
-    medium: string;
-    hashnode: string;
-    telegram: string;
-    sessionize: string;
-    figma: string;
-  };
+  socials: Socials;
+  headerSocials: (keyof Socials)[];
 };
 
 export type SlugPage = {

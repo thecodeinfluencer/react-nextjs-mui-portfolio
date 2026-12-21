@@ -1,35 +1,41 @@
 import { profile } from "@/utilities/content";
-import { LinkedIn, Telegram, Twitter } from "@mui/icons-material";
+import { Socials } from "@/utilities/definitions";
+import {
+  GitHub,
+  LinkedIn,
+  Link as LinkIcon,
+  Telegram,
+  Twitter,
+} from "@mui/icons-material";
 import { IconButton, Stack } from "@mui/material";
 import Link from "next/link";
+
+// Icons are UI, not data: the JSON lists which networks to show.
+const icons: Partial<Record<keyof Socials, typeof LinkIcon>> = {
+  telegram: Telegram,
+  twitter: Twitter,
+  linkedIn: LinkedIn,
+  github: GitHub,
+};
 
 export default function SocialsSection() {
   return (
     <Stack direction="row" sx={{ mt: 2 }} justifyContent="center">
-      <IconButton
-        LinkComponent={Link}
-        aria-label={profile.socials.telegram}
-        href={profile.socials.telegram}
-        target="_blank"
-      >
-        <Telegram />
-      </IconButton>
-      <IconButton
-        LinkComponent={Link}
-        aria-label={profile.socials.twitter}
-        href={profile.socials.twitter}
-        target="_blank"
-      >
-        <Twitter />
-      </IconButton>
-      <IconButton
-        LinkComponent={Link}
-        aria-label={profile.socials.linkedIn}
-        href={profile.socials.linkedIn}
-        target="_blank"
-      >
-        <LinkedIn />
-      </IconButton>
+      {profile.headerSocials.map(network => {
+        const Icon = icons[network] ?? LinkIcon;
+        const url = profile.socials[network];
+        return (
+          <IconButton
+            key={network}
+            LinkComponent={Link}
+            aria-label={url}
+            href={url}
+            target="_blank"
+          >
+            <Icon />
+          </IconButton>
+        );
+      })}
     </Stack>
   );
 }

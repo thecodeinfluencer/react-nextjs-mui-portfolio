@@ -9,6 +9,7 @@ import {
   useColorScheme,
 } from "@mui/material";
 
+import { labels } from "@/utilities/content";
 import { useEffect } from "react";
 
 type Props = { theme: "light" | "dark" | "system" | null };
@@ -31,7 +32,7 @@ export default function ThemeSwitcher({ theme }: Readonly<Props>) {
             />
           }
         >
-          <ListItemText primary="Dark Theme" />
+          <ListItemText primary={labels.darkTheme} />
         </ListItem>
       </List>
     </Card>

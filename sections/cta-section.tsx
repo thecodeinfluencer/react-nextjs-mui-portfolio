@@ -1,4 +1,5 @@
 import { Container, Paper, Typography } from "@mui/material";
+import { pages } from "@/utilities/content";
 import SocialsSection from "./socials-section";
 
 export default function CTASection() {
@@ -14,7 +15,7 @@ export default function CTASection() {
     >
       <Container maxWidth="lg">
         <Typography sx={{ textAlign: "center", mb: 2 }} variant="h6">
-          Wanna do coffee and chat?
+          {pages.home.ctaHeading}
         </Typography>
         <SocialsSection />
       </Container>

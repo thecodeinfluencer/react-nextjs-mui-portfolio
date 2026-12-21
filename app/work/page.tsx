@@ -1,18 +1,19 @@
 import Work from "@/app/work/work";
 import CTASection from "@/sections/cta-section";
 import FooterSection from "@/sections/footer-section";
-import { appURL } from "@/utilities/constants";
-import { profile } from "@/utilities/content";
+import { pages, site } from "@/utilities/content";
 
 export async function generateMetadata() {
   return {
-    metadataBase: new URL(appURL),
-    title: `Work History | ${profile.name}`,
-    description: `${profile.work} - ${profile.description}`,
+    metadataBase: new URL(site.url),
+    title: pages.work.metaTitle,
+    description: pages.work.metaDescription,
     openGraph: {
-      images: [{ url: `${appURL}/images/work.png`, alt: profile.work }],
+      images: [
+        { ...pages.work.ogImage, url: `${site.url}${pages.work.ogImage.url}` },
+      ],
     },
-    twitter: { card: "summary_large_image", creator: "@codeinfluencer" },
+    twitter: { card: "summary_large_image", creator: site.twitterCreator },
   };
 }
 

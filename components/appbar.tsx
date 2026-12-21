@@ -14,6 +14,7 @@ import {
   Stack,
   useColorScheme,
 } from "@mui/material";
+import { labels, navigation } from "@/utilities/content";
 import Link from "next/link";
 import { useEffect, useState } from "react";
 
@@ -54,9 +55,9 @@ export default function AppBar() {
             <Button
               sx={{ display: { xs: "none", sm: "block" } }}
               LinkComponent={Link}
-              href="/"
+              href={navigation.brand.href}
             >
-              @thecodeinfluencer
+              {navigation.brand.label}
             </Button>
             <Stack
               direction="row"
@@ -69,12 +70,12 @@ export default function AppBar() {
                 variant="outlined"
                 endIcon={<ArrowForwardRounded />}
                 LinkComponent={Link}
-                href="/work"
+                href={navigation.cta.href}
               >
-                Work & CV
+                {navigation.cta.label}
               </Button>
               <IconButton
-                aria-label="Change Color Mode"
+                aria-label={labels.changeColorMode}
                 onClick={() => setMode(mode == "dark" ? "light" : "dark")}
               >
                 {mode == "dark" ? <LightModeOutlined /> : <DarkModeOutlined />}

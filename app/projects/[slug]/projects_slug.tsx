@@ -3,7 +3,7 @@
 import WrongResource from "@/components/wrong-resource";
 import CTASection from "@/sections/cta-section";
 import FooterSection from "@/sections/footer-section";
-import { feed, profile } from "@/utilities/content";
+import { feed, fill, pages, site } from "@/utilities/content";
 import { cardPopup } from "@/utilities/framer";
 import { ArrowBackRounded, OpenInNew, ShareRounded } from "@mui/icons-material";
 import {
@@ -42,7 +42,7 @@ export default function ViewProject({ params }: { params: { slug: string } }) {
           backgroundBlendMode: "multiply",
           background: ({ vars }) => `linear-gradient(to bottom, 
             ${
-              thisFeed.bgTheme || profile.primaryColor[mode as "dark" | "light"]
+              thisFeed.bgTheme || site.primaryColor[mode as "dark" | "light"]
             }22,
           ${
             mode == "light" ? "#f8f8f8" : vars?.palette?.background.paper + "dd"
@@ -54,9 +54,9 @@ export default function ViewProject({ params }: { params: { slug: string } }) {
             <Button
               startIcon={<ArrowBackRounded />}
               LinkComponent={Link}
-              href="/projects"
+              href={pages.projectDetail.backHref}
             >
-              Projects
+              {pages.projectDetail.backLabel}
             </Button>
             <Stack direction="row" spacing={0.5} alignItems="center">
               {thisFeed.productLink && (
@@ -68,15 +68,19 @@ export default function ViewProject({ params }: { params: { slug: string } }) {
                   target="_blank"
                   rel="noopener noreferrer"
                 >
-                  View
+                  {pages.projectDetail.viewLabel}
                 </Button>
               )}
               <IconButton
                 onClick={() => {
+                  const vars = {
+                    title: thisFeed.title,
+                    url: window.location.href,
+                  };
                   const data = {
                     url: window.location.href,
-                    title: `${thisFeed.title} | Projects | ${profile.name}`,
-                    text: `View ${profile.name}'s project (${thisFeed.title}) on ${window.location.href}`,
+                    title: fill(pages.projectDetail.shareTitle, vars),
+                    text: fill(pages.projectDetail.shareText, vars),
                   };
                   window.navigator.canShare(data) &&
                     window.navigator.share(data);
@@ -117,8 +121,7 @@ export default function ViewProject({ params }: { params: { slug: string } }) {
           </Typography>
           {thisFeed.details.projectType == "Workplace" && (
             <Alert severity="info" sx={{ mt: 2 }}>
-              This project is a work project and most of its details are
-              confidential.
+              {pages.projectDetail.confidentialNotice}
             </Alert>
           )}
           <motion.div
@@ -137,27 +140,27 @@ export default function ViewProject({ params }: { params: { slug: string } }) {
                   <Grid size={{ xs: 12, sm: 6 }}>
                     <ListItemText
                       primary={thisFeed.details?.startDate}
-                      secondary="Start Date"
+                      secondary={pages.projectDetail.startDateLabel}
                     />
                   </Grid>
                   <Grid size={{ xs: 12, sm: 6 }}>
                     <ListItemText
                       primary={thisFeed.details?.endDate}
-                      secondary="End Date"
+                      secondary={pages.projectDetail.endDateLabel}
                     />
                   </Grid>
                   {thisFeed.details?.releasedDate && (
                     <Grid size={{ xs: 12, sm: 6 }}>
                       <ListItemText
                         primary={thisFeed.details?.releasedDate}
-                        secondary="Released"
+                        secondary={pages.projectDetail.releasedLabel}
                       />
                     </Grid>
                   )}
                   <Grid size={{ xs: 12, sm: 6 }}>
                     <ListItemText
-                      primary={thisFeed.details?.projectType + " Project"}
-                      secondary="Type"
+                      primary={thisFeed.details?.projectType + pages.projectDetail.typeSuffix}
+                      secondary={pages.projectDetail.typeLabel}
                     />
                   </Grid>
                 </Grid>
@@ -178,7 +181,7 @@ export default function ViewProject({ params }: { params: { slug: string } }) {
               >
                 <CardContent>
                   <Typography variant="h6" sx={{ mb: 2 }}>
-                    Associated Links
+                    {pages.projectDetail.linksHeading}
                   </Typography>
                   {thisFeed.githubLink && (
                     <Button
@@ -190,7 +193,7 @@ export default function ViewProject({ params }: { params: { slug: string } }) {
                       sx={{ mr: 1, mb: 1 }}
                       variant="outlined"
                     >
-                      Github
+                      {pages.projectDetail.githubLabel}
                     </Button>
                   )}
                   {thisFeed.links?.map(link => (

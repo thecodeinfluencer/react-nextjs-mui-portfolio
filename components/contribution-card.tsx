@@ -1,3 +1,4 @@
+import { labels } from "@/utilities/content";
 import { Contribution } from "@/utilities/definitions";
 import { OpenInNewRounded } from "@mui/icons-material";
 import {
@@ -21,7 +22,7 @@ export default function ContributionCard({ contribution }: Props) {
         key={project}
         sx={{ borderWidth: 1, borderColor: "divider", borderRadius: 1 }}
         secondaryAction={
-          <IconButton edge="end" aria-label="open">
+          <IconButton edge="end" aria-label={labels.open}>
             <OpenInNewRounded />
           </IconButton>
         }

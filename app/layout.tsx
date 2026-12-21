@@ -1,7 +1,6 @@
 import { CssVarsProvider } from "@/providers/css-vars";
 import MUICacheProvider from "@/providers/mui-cache";
-import { analyticsID, appURL } from "@/utilities/constants";
-import { profile } from "@/utilities/content";
+import { site } from "@/utilities/content";
 import { CssBaseline } from "@mui/material";
 import InitColorSchemeScript from "@mui/material/InitColorSchemeScript";
 import { GoogleAnalytics } from "@next/third-parties/google";
@@ -18,26 +17,19 @@ const prompt = Jost({
   display: "swap",
 });
 
-const { title, description } = profile;
+const { title, description, ogImage } = site;
 
 export const metadata: Metadata = {
-  metadataBase: new URL(appURL),
+  metadataBase: new URL(site.url),
   title,
   description,
   openGraph: {
-    images: [
-      {
-        url: `${appURL}/images/hero.png`,
-        width: 1200,
-        height: 630,
-        alt: "Mark Aloo",
-      },
-    ],
+    images: [{ ...ogImage, url: `${site.url}${ogImage.url}` }],
     type: "website",
     siteName: title,
   },
-  twitter: { card: "summary_large_image", creator: "@codeinfluencer" },
-  authors: [{ name: "Mark Aloo", url: "https://thecodeinfluencer.dev/" }],
+  twitter: { card: "summary_large_image", creator: site.twitterCreator },
+  authors: [site.author],
 };
 
 type Props = { children: React.ReactNode };
@@ -53,7 +45,7 @@ export default function RootLayout({ children }: Props) {
             <Analytics />
             <SpeedInsights />
             {/* <GoogleTagManager gtmId={s} /> */}
-            <GoogleAnalytics gaId={analyticsID} />
+            <GoogleAnalytics gaId={site.googleAnalyticsId} />
             {children}
           </CssVarsProvider>
         </MUICacheProvider>

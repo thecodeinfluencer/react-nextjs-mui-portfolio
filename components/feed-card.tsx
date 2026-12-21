@@ -1,5 +1,6 @@
 "use client";
 
+import { labels } from "@/utilities/content";
 import { Feed } from "@/utilities/definitions";
 import { OpenInNewRounded } from "@mui/icons-material";
 import {
@@ -60,7 +61,7 @@ export default function FeedCard({ feed, ...other }: Props) {
         >
           <Stack direction="row" justifyContent="space-between" sx={{ mb: 1 }}>
             <Chip
-              label={type}
+              label={labels.feedTypes[type]}
               sx={{ color: primary.main, backgroundColor: primary.main + "22" }}
             />
             <motion.div variants={arrow}>

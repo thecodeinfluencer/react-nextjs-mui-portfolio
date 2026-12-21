@@ -3,7 +3,7 @@
 import WrongResource from "@/components/wrong-resource";
 import CTASection from "@/sections/cta-section";
 import FooterSection from "@/sections/footer-section";
-import { feed, profile } from "@/utilities/content";
+import { feed, fill, pages, site } from "@/utilities/content";
 import { cardPopup } from "@/utilities/framer";
 import { ArrowBackRounded, OpenInNew, ShareRounded } from "@mui/icons-material";
 import {
@@ -42,7 +42,7 @@ export default function ViewTalk({ params }: { params: { slug: string } }) {
           backgroundBlendMode: "multiply",
           background: ({ palette }) => `linear-gradient(to bottom, 
             ${
-              thisFeed.bgTheme || profile.primaryColor[mode as "dark" | "light"]
+              thisFeed.bgTheme || site.primaryColor[mode as "dark" | "light"]
             }22,
           ${mode == "light" ? "#f8f8f8" : palette.background.paper + "dd"} )`,
         }}
@@ -58,9 +58,9 @@ export default function ViewTalk({ params }: { params: { slug: string } }) {
               <Button
                 startIcon={<ArrowBackRounded />}
                 LinkComponent={Link}
-                href="/talks"
+                href={pages.talkDetail.backHref}
               >
-                Talks
+                {pages.talkDetail.backLabel}
               </Button>
               <Stack direction="row" spacing={2} alignItems="center">
                 <Button
@@ -71,14 +71,18 @@ export default function ViewTalk({ params }: { params: { slug: string } }) {
                   target="_blank"
                   rel="noopener noreferrer"
                 >
-                  Slides
+                  {pages.talkDetail.slidesLabel}
                 </Button>
                 <IconButton
                   onClick={() => {
+                    const vars = {
+                      title: thisFeed.title,
+                      url: window.location.href,
+                    };
                     const data = {
                       url: window.location.href,
-                      title: `${thisFeed.title} | Talks | ${profile.name}`,
-                      text: `View ${profile.name}'s talk (${thisFeed.title}) on ${window.location.href}`,
+                      title: fill(pages.talkDetail.shareTitle, vars),
+                      text: fill(pages.talkDetail.shareText, vars),
                     };
                     window?.navigator?.share &&
                       window?.navigator?.canShare(data) &&
@@ -130,25 +134,25 @@ export default function ViewTalk({ params }: { params: { slug: string } }) {
                     <Grid size={{ xs: 12, sm: 6 }}>
                       <ListItemText
                         primary={thisFeed.details?.event}
-                        secondary="Event"
+                        secondary={pages.talkDetail.eventLabel}
                       />
                     </Grid>
                     <Grid size={{ xs: 12, sm: 6 }}>
                       <ListItemText
                         primary={thisFeed.details?.location}
-                        secondary="Location"
+                        secondary={pages.talkDetail.locationLabel}
                       />
                     </Grid>
                     <Grid size={{ xs: 12, sm: 6 }}>
                       <ListItemText
                         primary={thisFeed.details?.community}
-                        secondary="Community"
+                        secondary={pages.talkDetail.communityLabel}
                       />
                     </Grid>
                     <Grid size={{ xs: 12, sm: 6 }}>
                       <ListItemText
                         primary={thisFeed.details.date}
-                        secondary="Date"
+                        secondary={pages.talkDetail.dateLabel}
                       />
                     </Grid>
                   </Grid>
@@ -169,7 +173,7 @@ export default function ViewTalk({ params }: { params: { slug: string } }) {
                 >
                   <CardContent>
                     <Typography variant="h6" sx={{ mb: 2 }}>
-                      Associated Links
+                      {pages.talkDetail.linksHeading}
                     </Typography>
                     {thisFeed.links?.map(link => (
                       <Button

@@ -3,7 +3,7 @@
 import ContributionCard from "@/components/contribution-card";
 import CTASection from "@/sections/cta-section";
 import FooterSection from "@/sections/footer-section";
-import { contributing } from "@/utilities/content";
+import { contributing, navigation, pages } from "@/utilities/content";
 import { ArrowBackRounded } from "@mui/icons-material";
 import {
   Box,
@@ -33,21 +33,16 @@ export default function ContributingPage() {
             <Button
               startIcon={<ArrowBackRounded />}
               LinkComponent={Link}
-              href="/"
+              href={navigation.home.href}
             >
-              Home
+              {navigation.home.label}
             </Button>
             <Typography sx={{ textAlign: "center" }} variant="h5">
-              Contributing
+              {pages.contributing.heading}
             </Typography>
             <Box />
           </Stack>
-          <Typography sx={{ mt: 2 }}>
-            What do you know? I also contribute to open source! In this section,
-            you&apos;ll find a glimpse into my coding adventures, where
-            I&apos;ve collaborated on various open-source repositories. These
-            projects reflect my passion for community-driven development!
-          </Typography>
+          <Typography sx={{ mt: 2 }}>{pages.contributing.intro}</Typography>
           <Card sx={{ mt: 2 }} variant="outlined">
             <CardContent>
               <List>

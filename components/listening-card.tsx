@@ -1,7 +1,7 @@
 "use client";
 
 import { spotifySVG } from "@/utilities/constants";
-import { profile } from "@/utilities/content";
+import { profile, site } from "@/utilities/content";
 import { OpenInNewRounded } from "@mui/icons-material";
 import {
   Avatar,
@@ -33,7 +33,7 @@ export default function ListeningCard() {
               width="41"
               height="40"
               viewBox="0 0 41 40"
-              fill={profile.primaryColor[mode as "dark" | "light"]}
+              fill={site.primaryColor[mode as "dark" | "light"]}
               xmlns="http://www.w3.org/2000/svg"
             >
               <path d={spotifySVG}></path>

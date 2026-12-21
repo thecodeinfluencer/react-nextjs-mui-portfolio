@@ -1,13 +1,16 @@
 import Blogs from "./blogs";
-import { appURL } from "@/utilities/constants";
-import { profile } from "@/utilities/content";
+import { pages, site } from "@/utilities/content";
 import { Metadata } from "next";
 
 export const metadata: Metadata = {
-  metadataBase: new URL(appURL),
-  title: `Blogs | ${profile.name}`,
-  description: `A list of blogs written by ${profile.name}.`,
-  openGraph: { images: [{ url: `${appURL}/images/blogs.png`, alt: "blogs" }] },
+  metadataBase: new URL(site.url),
+  title: pages.blogs.metaTitle,
+  description: pages.blogs.metaDescription,
+  openGraph: {
+    images: [
+      { ...pages.blogs.ogImage, url: `${site.url}${pages.blogs.ogImage.url}` },
+    ],
+  },
 };
 
 export default function BlogsPage() {

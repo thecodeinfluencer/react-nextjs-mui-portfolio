@@ -3,8 +3,7 @@ import MotionItem from "@/components/motion-item";
 import MotionMasonry from "@/components/motion-masonry";
 import CTASection from "@/sections/cta-section";
 import FooterSection from "@/sections/footer-section";
-import { appURL } from "@/utilities/constants";
-import { feed, profile } from "@/utilities/content";
+import { feed, navigation, pages, site } from "@/utilities/content";
 import { ArrowBackRounded } from "@mui/icons-material";
 import {
   Box,
@@ -18,10 +17,14 @@ import type { Metadata } from "next";
 import Link from "next/link";
 
 export const metadata: Metadata = {
-  metadataBase: new URL(appURL),
-  title: `Talks | ${profile.name}`,
-  description: `A list of talks given by ${profile.name} including downloadable slides.`,
-  openGraph: { images: [{ url: `${appURL}/images/talks.png`, alt: "blogs" }] },
+  metadataBase: new URL(site.url),
+  title: pages.talks.metaTitle,
+  description: pages.talks.metaDescription,
+  openGraph: {
+    images: [
+      { ...pages.talks.ogImage, url: `${site.url}${pages.talks.ogImage.url}` },
+    ],
+  },
 };
 
 export default function TalksPage() {
@@ -39,12 +42,12 @@ export default function TalksPage() {
             <Button
               startIcon={<ArrowBackRounded />}
               LinkComponent={Link}
-              href="/"
+              href={navigation.home.href}
             >
-              Home
+              {navigation.home.label}
             </Button>
             <Typography sx={{ textAlign: "center" }} variant="h5">
-              Talks
+              {pages.talks.heading}
             </Typography>
             <Box />
           </Stack>

@@ -1,13 +1,13 @@
 "use client";
 
-import { profile } from "@/utilities/content";
+import { site } from "@/utilities/content";
 import { ThemeProvider, createTheme } from "@mui/material/styles";
 
 const theme = createTheme({
   cssVariables: { cssVarPrefix: "sui", colorSchemeSelector: "class" },
   colorSchemes: {
-    dark: { palette: { primary: { main: profile.primaryColor.dark } } },
-    light: { palette: { primary: { main: profile.primaryColor.light } } },
+    dark: { palette: { primary: { main: site.primaryColor.dark } } },
+    light: { palette: { primary: { main: site.primaryColor.light } } },
   },
   shape: { borderRadius: 10 },
   typography: { fontFamily: "var(--font-prompt)" },

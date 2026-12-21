@@ -1,6 +1,7 @@
 "use client";
 
 import TestimonialsModal from "@/modals/testimonials-modal";
+import { labels } from "@/utilities/content";
 import { Testimonial } from "@/utilities/definitions";
 import { OpenInNewRounded } from "@mui/icons-material";
 import {
@@ -46,14 +47,14 @@ export default function TestimonialCard({ testimonial }: Props) {
             sx={{ mt: 2 }}
             spacing={1}
           >
-            <Button onClick={() => setModalOpen(true)}>Read More</Button>
+            <Button onClick={() => setModalOpen(true)}>{labels.readMore}</Button>
             <Button
               LinkComponent={Link}
               href={linkedIn}
               target="_blank"
               rel="noopener noreferrer"
             >
-              View on LinkedIn <OpenInNewRounded />
+              {labels.viewOnLinkedIn} <OpenInNewRounded />
             </Button>
           </Stack>
         </CardContent>

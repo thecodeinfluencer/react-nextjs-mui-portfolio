@@ -3,7 +3,7 @@
 import FeedCard from "@/components/feed-card";
 import CTASection from "@/sections/cta-section";
 import FooterSection from "@/sections/footer-section";
-import { feed } from "@/utilities/content";
+import { feed, navigation, pages } from "@/utilities/content";
 import { cardContainer, cardItem } from "@/utilities/framer";
 import { ArrowBackRounded } from "@mui/icons-material";
 import { Masonry } from "@mui/lab";
@@ -33,12 +33,12 @@ export default function Blogs() {
             <Button
               startIcon={<ArrowBackRounded />}
               LinkComponent={Link}
-              href="/"
+              href={navigation.home.href}
             >
-              Home
+              {navigation.home.label}
             </Button>
             <Typography sx={{ textAlign: "center" }} variant="h5">
-              Blogs
+              {pages.blogs.heading}
             </Typography>
             <Box />
           </Stack>

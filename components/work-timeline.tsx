@@ -1,6 +1,6 @@
 "use client";
 
-import { experience, profile } from "@/utilities/content";
+import { experience, pages, profile, site } from "@/utilities/content";
 import { FileDownloadOutlined, OpenInNew } from "@mui/icons-material";
 import Timeline from "@mui/lab/Timeline";
 import TimelineConnector from "@mui/lab/TimelineConnector";
@@ -28,7 +28,7 @@ export default function WorkTimeline() {
           color="textSecondary"
           sx={{ minWidth: 200, display: { xs: "none", sm: "block" } }}
         >
-          Summary
+          {pages.work.summaryLabel}
         </TimelineOppositeContent>
         <TimelineSeparator>
           <TimelineDot />
@@ -45,10 +45,10 @@ export default function WorkTimeline() {
             variant="contained"
             endIcon={<FileDownloadOutlined />}
             LinkComponent={Link}
-            href="/assets/Resume-Mark-Aloo.pdf"
+            href={site.resume.url}
             target="_blank"
           >
-            Resume
+            {site.resume.label}
           </Button>
         </TimelineContent>
       </TimelineItem>
@@ -98,6 +98,10 @@ export default function WorkTimeline() {
                   variant="outlined"
                   endIcon={<OpenInNew />}
                   sx={{ mr: 0.5, mb: 0.5 }}
+                  LinkComponent={Link}
+                  href={link.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
                 >
                   {link.label}
                 </Button>

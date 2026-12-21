@@ -1,4 +1,4 @@
-import { profile } from "@/utilities/content";
+import { pages, skillCategories, skills } from "@/utilities/content";
 import {
   Card,
   CardContent,
@@ -22,66 +22,30 @@ export default function SkillsSection() {
     >
       <Container maxWidth="lg">
         <Typography sx={{ textAlign: "center", mb: 8 }} variant="h5">
-          Skills
+          {pages.home.skillsHeading}
         </Typography>
         <Grid container spacing={1}>
-          <Grid size={{ xs: 12, sm: 6, md: 4 }}>
-            <Card variant="outlined">
-              <CardContent>
-                <Typography sx={{ fontWeight: "bold", mb: 2 }}>
-                  Languages
-                </Typography>
-                {profile.skills
-                  .filter(skill => skill.category == "languages")
-                  .map(skill => (
-                    <Chip
-                      key={skill.label}
-                      label={skill.label}
-                      sx={{ mr: 1, mb: 1 }}
-                      variant="outlined"
-                    />
-                  ))}
-              </CardContent>
-            </Card>
-          </Grid>
-          <Grid size={{ xs: 12, sm: 6, md: 4 }}>
-            <Card variant="outlined">
-              <CardContent>
-                <Typography sx={{ fontWeight: "bold", mb: 2 }}>
-                  Frameworks and Libraries
-                </Typography>
-                {profile.skills
-                  .filter(skill => skill.category == "frameworks")
-                  .map(skill => (
-                    <Chip
-                      key={skill.label}
-                      label={skill.label}
-                      sx={{ mr: 1, mb: 1 }}
-                      variant="outlined"
-                    />
-                  ))}
-              </CardContent>
-            </Card>
-          </Grid>
-          <Grid size={{ xs: 12, sm: 6, md: 4 }}>
-            <Card variant="outlined">
-              <CardContent>
-                <Typography sx={{ fontWeight: "bold", mb: 2 }}>
-                  Tools and Databases
-                </Typography>
-                {profile.skills
-                  .filter(skill => skill.category == "tools")
-                  .map(skill => (
-                    <Chip
-                      key={skill.label}
-                      label={skill.label}
-                      sx={{ mr: 1, mb: 1 }}
-                      variant="outlined"
-                    />
-                  ))}
-              </CardContent>
-            </Card>
-          </Grid>
+          {skillCategories.map(category => (
+            <Grid key={category.id} size={{ xs: 12, sm: 6, md: 4 }}>
+              <Card variant="outlined">
+                <CardContent>
+                  <Typography sx={{ fontWeight: "bold", mb: 2 }}>
+                    {category.label}
+                  </Typography>
+                  {skills
+                    .filter(skill => skill.category == category.id)
+                    .map(skill => (
+                      <Chip
+                        key={skill.label}
+                        label={skill.label}
+                        sx={{ mr: 1, mb: 1 }}
+                        variant="outlined"
+                      />
+                    ))}
+                </CardContent>
+              </Card>
+            </Grid>
+          ))}
         </Grid>
       </Container>
     </Paper>

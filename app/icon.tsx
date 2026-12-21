@@ -1,5 +1,6 @@
 // app/icon.tsx
 
+import { site } from "@/utilities/content";
 import { ImageResponse } from "next/og";
 
 const dimension = 32;
@@ -20,18 +21,18 @@ export default function Icon() {
       <div
         style={{
           fontSize: dimension * 0.8,
-          background: "white",
+          background: site.favicon.background,
           width: "100%",
           height: "100%",
           display: "flex",
           alignItems: "center",
           justifyContent: "center",
-          color: "black",
+          color: site.favicon.color,
           borderRadius: "0%",
           fontFamily: "Jost, Arial, sans-serif",
         }}
       >
-        M
+        {site.favicon.letter}
       </div>
     ),
     // ImageResponse options

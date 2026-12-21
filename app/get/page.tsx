@@ -2,11 +2,12 @@
 
 import CTASection from "@/sections/cta-section";
 import FooterSection from "@/sections/footer-section";
-import { appURL } from "@/utilities/constants";
+import { navigation, pages, site } from "@/utilities/content";
 import { ArrowBackRounded } from "@mui/icons-material";
 import { Box, Button, Container, Stack, Typography } from "@mui/material";
 import NextLink from "next/link";
 import { useState } from "react";
+import Markdown from "react-markdown";
 
 export default function GetPage() {
   return (
@@ -23,12 +24,12 @@ export default function GetPage() {
             <Button
               startIcon={<ArrowBackRounded />}
               LinkComponent={NextLink}
-              href="/"
+              href={navigation.home.href}
             >
-              Home
+              {navigation.home.label}
             </Button>
             <Typography sx={{ textAlign: "center" }} variant="h5">
-              Get Template
+              {pages.get.heading}
             </Typography>
             <Box />
           </Stack>
@@ -39,24 +40,22 @@ export default function GetPage() {
               width: "100%",
               height: { xs: 200, sm: 300, md: 400 },
               bgcolor: ({ palette }) => palette.background.paper,
-              backgroundImage: `url(${appURL}/images/hero.png)`,
+              backgroundImage: `url(${site.url}${pages.get.image})`,
               backgroundSize: "cover",
               backgroundPosition: "center",
             }}
           />
-          <Typography sx={{ mt: 2 }}>
-            Feel free to <b></b>fork this template on <b></b>GitHub! Just a
-            gentle request to give it a <b></b>star. I&apos;d be delighted if
-            you added your{" "}
-            <Link href="https://github.com/thecodeinfluencer/react-nextjs-mui-portfolio/blob/main/CONTRIBUTING.md">
-              contributions
-            </Link>
-            . For those looking to show some extra love, you can even snag this
-            template on{" "}
-            <Link href="https://codeinfluencer.gumroad.com/l/nextjs-mui-framer-portfolio">
-              Gumroad
-            </Link>{" "}
-            to support my caffeinated coding sessions. Many thanks in advance!
+          <Typography component="div" sx={{ mt: 2 }}>
+            <Markdown
+              components={{
+                p: ({ children }) => <>{children}</>,
+                a: ({ href, children }) => (
+                  <Link href={href ?? "#"}>{children}</Link>
+                ),
+              }}
+            >
+              {pages.get.introMarkdown}
+            </Markdown>
           </Typography>
         </Container>
       </Box>

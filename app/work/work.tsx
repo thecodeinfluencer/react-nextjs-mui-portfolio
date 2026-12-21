@@ -1,4 +1,5 @@
 import WorkTimeline from "@/components/work-timeline";
+import { navigation, pages } from "@/utilities/content";
 import { ArrowBackRounded } from "@mui/icons-material";
 import {
   Box,
@@ -25,12 +26,12 @@ export default function Work() {
             <Button
               startIcon={<ArrowBackRounded />}
               LinkComponent={Link}
-              href="/"
+              href={navigation.home.href}
             >
-              Home
+              {navigation.home.label}
             </Button>
             <Typography sx={{ textAlign: "center" }} variant="h5">
-              Work
+              {pages.work.heading}
             </Typography>
             <Box />
           </Stack>
